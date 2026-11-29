@@ -15,7 +15,7 @@ h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif}
 .glow{position:fixed;width:420px;height:420px;border-radius:50%;background:radial-gradient(var(--a),transparent 65%);opacity:.25;pointer-events:none;transform:translate(-50%,-50%);z-index:0;transition:left .25s,top .25s}
 nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--bd)}
 .logo{font-weight:800;font-size:1.4rem}.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav .links{display:flex;gap:22px;align-items:center}nav a{color:var(--mu);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--tx)}
+nav .links{display:flex;gap:22px;align-items:center}nav .menu{display:flex;gap:22px;align-items:center}#menuBtn{display:none;color:var(--tx);font-size:1.2rem;cursor:pointer}nav a{color:var(--mu);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--tx)}
 button{font:inherit;cursor:pointer;border:0;color:inherit}
 .btn{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:12px 26px;border-radius:99px;font-weight:600;box-shadow:0 8px 30px -8px var(--a);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 36px -8px var(--b)}
@@ -85,15 +85,15 @@ footer{position:relative;z-index:1;text-align:center;padding:40px 5vw;color:var(
 .dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mu);animation:blink 1s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
 .rvl{opacity:0;transform:translateY(40px) scale(.97);transition:all .8s cubic-bezier(.2,.8,.2,1)}.rvl.in{opacity:1;transform:none}
 #toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);background:var(--tx);color:var(--bg);padding:12px 22px;border-radius:99px;z-index:200;transition:.4s;font-weight:600}#toast.show{transform:translateX(-50%)}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:50px}.visual{height:300px}nav .links a{display:none}.two{grid-template-columns:1fr}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:50px}.visual{height:300px}nav .links{gap:10px}#menuBtn{display:inline-flex;align-items:center;justify-content:center}nav .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 5vw 10px;background:var(--bg2);border-bottom:1px solid var(--bd)}nav.open .menu{display:flex}nav .menu a{padding:13px 4px;font-size:1rem;color:var(--tx);border-bottom:1px solid var(--bd)}nav .menu a:last-child{border-bottom:0}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rvl{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="glow" id="glow"></div>
 <nav><div class="logo">Fix<span>Nest</span></div>
-<div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#track">My bookings</a><a href="#reviews">Reviews</a>
-<button class="ico" id="theme" aria-label="Toggle theme">🌙</button><button class="btn" id="authBtn" style="padding:8px 18px">Login</button></div></nav>
+<div class="links"><span class="menu"><a href="#services">Services</a><a href="#how">How it works</a><a href="#track">My bookings</a><a href="#reviews">Reviews</a></span>
+<button class="ico" id="theme" aria-label="Toggle theme">🌙</button><button class="btn" id="authBtn" style="padding:8px 18px">Login</button><button class="ico" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
 
 <section class="hero">
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -177,6 +177,8 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");se
 
 // theme + glow
 $("#theme").onclick=()=>{const d=document.documentElement,l=d.dataset.theme==="dark";d.dataset.theme=l?"light":"dark";$("#theme").textContent=l?"☀️":"🌙"};
+$("#menuBtn").onclick=()=>{const n=document.querySelector("nav");n.classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",n.classList.contains("open"));$("#menuBtn").textContent=n.classList.contains("open")?"✕":"☰"};
+document.querySelectorAll("nav .menu a").forEach(a=>a.addEventListener("click",()=>{document.querySelector("nav").classList.remove("open");$("#menuBtn").textContent="☰"}));
 addEventListener("mousemove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 
 // typing text
