@@ -214,7 +214,10 @@ const l=SLOTS.filter(x=>d!==today()||x[1]>now+1).map(x=>"<option>"+x[0]+"</optio
 return l.length?l.join(""):"<option value=''>No slots left today</option>"}
 const defD=()=>opts(today()).includes("No slots")?tmr():today();
 const slotRefresh=(d,t)=>{$(t).innerHTML=opts($(d).value)};
-const mapS=s=>({id:s.id,name:s.name,emoji:s.emoji||"🛠️",price:+s.price,desc:s.description||"",active:s.active?1:0});
+const EM={"home clean":"🧹","plumb":"🚰","electric":"💡","ac serv":"❄️","paint":"🎨","pest":"🐜","garden":"🌿","car":"🚗"};
+// If the database returns "?" (or nothing) for the emoji, pick one from the service name so cards never show "?"
+const emojiFor=(n,e)=>{if(e&&/[^\x00-\x7F]/.test(e))return e;n=(n||"").toLowerCase();for(const k in EM)if(n.includes(k))return EM[k];return "🛠️"};
+const mapS=s=>({id:s.id,name:s.name,emoji:emojiFor(s.name,s.emoji),price:+s.price,desc:s.description||"",active:s.active?1:0});
 async function api(path,o={}){const h={"Content-Type":"application/json"};
 if(o.admin)h.Authorization=AUTH;else if(TOKEN)h.Authorization="Bearer "+TOKEN;
 const r=await fetch(API+path,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined});
@@ -318,7 +321,8 @@ const QUICK=["I am not available at my time slot","Cancel my booking","Talk to a
 function openChat(){$("#chat").classList.add("open");if(!msgs.children.length){botSay("Hi! I am the FixNest assistant. Ask me anything or pick an option below.");
 $("#chips").innerHTML=QUICK.map(q=>'<button onclick="send(this.textContent)">'+q+"</button>").join("")}}
 $("#chatBtn").onclick=()=>$("#chat").classList.contains("open")?$("#chat").classList.remove("open"):openChat();
-async function send(q){say(q,"me");try{const r=await api("/chat",{method:"POST",body:{message:q}});botSay(r.answer,r.actions)}catch(e){botSay("I cannot reach the server right now. Please try again.")}}
+let SID="";try{SID=localStorage.getItem("fn_sid")||"";if(!SID){SID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);localStorage.setItem("fn_sid",SID)}}catch(e){SID=String(Date.now())}
+async function send(q){say(q,"me");try{const r=await api("/chat",{method:"POST",body:{message:q,sessionId:SID}});botSay(r.answer,r.actions)}catch(e){botSay("I cannot reach the server right now. Please try again.")}}
 function ask(){const q=$("#cin").value.trim();if(!q)return;$("#cin").value="";send(q)}
 $("#csend").onclick=ask;$("#cin").onkeydown=e=>{if(e.key==="Enter")ask()};
 

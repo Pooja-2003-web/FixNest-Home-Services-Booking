@@ -18,4 +18,4 @@ FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java","-Xmx256m","-XX:MaxMetaspaceSize=128m","-XX:+UseSerialGC","-Xss512k","-jar","app.jar"]
+ENTRYPOINT ["java","-Dfile.encoding=UTF-8","-Xmx256m","-XX:MaxMetaspaceSize=128m","-XX:+UseSerialGC","-Xss512k","-jar","app.jar"]

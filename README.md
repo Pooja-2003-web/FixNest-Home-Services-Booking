@@ -7,7 +7,7 @@
    Opening the HTML file directly also works while the backend runs. With no backend it falls back to browser-storage demo mode.
 
 ## Relationships
-customer 1-* bookings | service 1-* bookings | booking 1-1 payment (simulated) | chatbot_faq standalone
+customer 1-* bookings | service 1-* bookings | booking 1-1 payment (simulated) | chatbot_faq standalone | chat_logs stores every chatbot conversation
 
 ## API
 | Method | Endpoint | Purpose |
@@ -18,6 +18,7 @@ customer 1-* bookings | service 1-* bookings | booking 1-1 payment (simulated) |
 | POST | /api/bookings/{id}/pay | Simulated payment `{method, simulateFailure}` |
 | POST | /api/chat | `{message}` -> `{answer}` from chatbot_faq |
 | GET | /api/chat/faq | All FAQs |
+| GET | /api/admin/chats | Admin: last 200 chatbot messages (stored in `chat_logs`) |
 | GET/POST/PUT/DELETE | /api/admin/services | Admin: manage services |
 | GET | /api/admin/bookings | Admin: all bookings |
 | PATCH | /api/admin/bookings/{id}/status | `{status: CONFIRMED}` |
